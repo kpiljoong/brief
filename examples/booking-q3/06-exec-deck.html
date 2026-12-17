@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Availability cache decision deck</title>
+<meta name="claude:search" content="A seven-slide executive deck asking leadership to approve an availability cache and two engineers for a restaurant booking platform. Each slide title is a claim, backed by one bar chart, figure set or timeline. Flip through with arrow keys or the buttons; it prints one slide per page. A sample decision deck, pitch deck or leadership review slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e9e9,#050505);--card:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f4f4f4);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d6d6d6,#2a2a2a);--red:#e4002b;--pale:light-dark(#f6c9d2,#5a1222);--t:3.9cqw;--b:1.9cqw;--s:1.35cqw;--big:9cqw}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:16px}
+.deck{width:min(100%,calc((100dvh - 110px)*16/9));display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-top:6px solid var(--ink)}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;aspect-ratio:16/9;scroll-snap-align:start;container-type:inline-size;background:var(--card);padding:5cqw 6cqw 3cqw;display:flex;flex-direction:column;gap:2.4cqw;overflow:hidden}
+.slide>*{margin:0}
+h1,h2{font-weight:800;font-stretch:112%;font-size:var(--t);line-height:1.08;letter-spacing:-.01em;max-width:26ch}
+h1{font-size:calc(var(--t)*1.25)}
+p,li,td,th{font-size:var(--b)}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw}
+.ask{border-left:.6cqw solid var(--red);padding-left:2cqw}
+.ask b{color:var(--red)}
+.foot{display:flex;justify-content:space-between;gap:2cqw;font-size:var(--s);color:var(--grey);border-top:1px solid var(--line);padding-top:1cqw}
+.note{font-size:var(--s);color:var(--grey)}
+.bars{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:1.4cqw 2cqw;align-items:center;font-size:var(--b)}
+.track{position:relative;height:4.2cqw;background:linear-gradient(var(--line),var(--line)) left center/100% 1px no-repeat}
+.fill,.range{position:absolute;top:0;bottom:0;left:0}
+.fill{background:var(--ink)}
+.fill.red{background:var(--red)}
+.range{background:var(--pale)}
+.val{position:absolute;top:50%;transform:translateY(-50%);padding-left:1cqw;font-weight:700;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3cqw}
+.fig strong{display:block;font-size:var(--big);font-weight:800;font-stretch:112%;line-height:1;color:var(--red)}
+.fig.k strong{color:var(--ink)}
+.fig span{display:block;font-size:var(--b);margin-top:.6cqw}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.7cqw 1cqw;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td.r,th.r{color:var(--red);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:.5cqw solid var(--ink)}
+.steps div{padding:1.2cqw 1.2cqw 0 0;font-size:var(--b)}
+.steps b{display:block;font-size:calc(var(--b)*1.25)}
+.steps .hot b{color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw}
+.cols h3{font-size:var(--b);margin:0 0 .6cqw;font-weight:800}
+.cols ul{margin:0;padding-left:1.1em}
+.cols li{margin-bottom:.5cqw}
+nav{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 16px 16px}
+button{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:0 18px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+#count{min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+ :root{--t:23px;--b:16px;--s:13px;--big:44px}
+ main{display:block;padding:16px}
+ .deck{display:block;width:auto;overflow:visible;border-top:0}
+ .slide{aspect-ratio:auto;container-type:normal;padding:24px 18px 14px;gap:16px;margin-bottom:16px;border-top:5px solid var(--ink)}
+ .body{gap:14px}.bars{grid-template-columns:minmax(0,1fr);gap:4px 0}.track{height:30px;margin-bottom:10px}
+ .steps,.cols{grid-template-columns:minmax(0,1fr)}.steps div{padding:10px 0;border-bottom:1px solid var(--line)}
+ .ask{border-left-width:4px;padding-left:12px}.fig span{margin-top:4px}.foot{padding-top:8px}
+ th,td{padding:6px 4px}
+ nav{display:none}
+}
+@media print{
+ @page{size:13.333in 7.5in;margin:0}
+ :root{color-scheme:light}
+ body,main{display:block;padding:0;background:#fff}
+ .deck{display:block;width:13.333in;overflow:visible;border:0}
+ .slide{width:13.333in;height:7.5in;aspect-ratio:auto;break-after:page;border-top:6px solid #000}
+ nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<div class="deck" id="deck" tabindex="0" aria-label="Slides">
+
+<section class="slide" aria-label="Slide 1">
+ <div class="body">
+  <h1>Approve the availability cache and two engineers to cut partner API fees by $74-121K a month at full rollout</h1>
+  <p class="ask"><b>Budget locks the week of Oct 23;</b> we propose deciding by Fri, Oct 20. Without it, we forgo $110-220K of Q1 fee savings (estimate).</p>
+ </div>
+ <div class="foot"><span>Booking platform, Q3 leadership review</span><span>Sample data, all names and numbers made up</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 2">
+ <h2>On the current design, partner API fees double from $96K to $192K a month in Q1</h2>
+ <div class="body">
+  <div class="bars">
+   <span>September, 4,200 restaurants</span><div class="track"><div class="fill" style="width:50%"></div><span class="val" style="left:50%">$96K</span></div>
+   <span>Q1, 8,400 restaurants, current design</span><div class="track"><div class="fill red" style="width:100%"></div><span class="val" style="left:auto;right:0;color:#fff;padding-right:1cqw">$192K</span></div>
+   <span>Q1 with the cache (incl. $15K infra)</span><div class="track"><div class="range" style="width:61.5%"></div><div class="fill" style="width:37%"></div><span class="val" style="left:61.5%">$71-118K</span></div>
+  </div>
+  <p class="note">Every availability search calls the restaurant's POS partner API live: 48M calls a month at $0.002 each. The chain partnership doubles restaurants in Q1.</p>
+ </div>
+ <div class="foot"><span>Source: September invoice; Sales forecast for Q1. Q1 figures are estimates.</span><span class="n"></span></div>
+</section>
+
+<section class="slide" aria-label="Slide 3">
+ <h2>In a 300-restaurant pilot, a 30-second cache answered 71% of searches without more failed bookings</h2>
+ <div class="body">
+  <div class="figs">
+   <div class="fig"><strong>71%</strong><span>of availability searches answered from the cache</span></div>
+   <div class="fig k"><strong>1.9%</strong><span>"slot gone at checkout" with the cache, vs 2.1% on live calls</span></div>
+  </div>
+  <p class="ask"><b>Not tested: Vendor K, 35% of restaurants.</b> Its terms cap caching at 5 seconds, so its hit rate could be far lower. Our low-end estimates assume no hits there, and that its share of searches equals its share of restaurants.</p>
+ </div>
+ <div class="foot"><span>Pilot: 300 restaurants, 2 weeks in September (measured)</span><span class="n"></span></div>
+</section>
+
+<section class="slide" aria-label="Slide 4">
+ <h2>The cache saves the most of three options unless Vendor K carries over 39% of searches</h2>
+ <div class="body">
+  <div class="bars">
+   <span>A. Negotiate API rates</span><div class="track"><div class="fill" style="width:42%;opacity:.35"></div><span class="val" style="left:42%">up to $38K, unsigned</span></div>
+   <span><b>B. Availability cache</b></span><div class="track"><div class="range" style="width:100%"></div><div class="fill red" style="width:48%"></div><span class="val" style="left:48%">$44-91K</span></div>
+   <span>C. Direct inventory sync</span><div class="track"><span class="val" style="left:0;padding-left:0">unproven; costs $42K a month, 6+ months</span></div>
+  </div>
+  <table>
+   <tr><th></th><th>A. Rates</th><th class="r">B. Cache</th><th>C. Sync</th></tr>
+   <tr><td>Takes effect</td><td>When signed</td><td>Non-K end Dec, all end Mar</td><td>Q2 at the earliest</td></tr>
+   <tr><td>Undo</td><td>Easy</td><td>Per vendor</td><td>Hard: hires, integrations</td></tr>
+  </table>
+ </div>
+ <div class="foot"><span>Net saving per month at Q1 volume and full rollout, after people and infrastructure (estimate). If Vendor K is 50% of searches and never hits, B nets $23K, below A. A can run alongside B.</span><span class="n"></span></div>
+</section>
+
+<section class="slide" aria-label="Slide 5">
+ <h2>A backend engineer from November can put the cache on non-K vendors by end of December; the SRE in January is needed for Vendor K</h2>
+ <div class="body">
+  <div class="steps">
+   <div><b>Early Nov</b>Backend engineer joins from Payments (transfer in discussion); SRE hiring opens</div>
+   <div><b>Mid Nov</b>Booking-integrity monitoring live</div>
+   <div class="hot"><b>End Dec</b>Cache on all non-K vendors, if possible without the SRE</div>
+   <div><b>Jan</b>SRE joins; Vendor K pilot at 5 seconds</div>
+   <div><b>End Mar</b>Cache on all vendors</div>
+  </div>
+  <p>The team of 7 is fully assigned: on-call and partner support 2, chain onboarding 3, waitlist 1, monitoring 1. Moving people off chain onboarding delays the chain launch by about 3 months (estimate).</p>
+ </div>
+ <div class="foot"><span>Proposed dates. Cost: $180K a year per person, loaded. Before Q1 only the backend engineer is paid ($30K); it is recovered in January if chain restaurants are live on Jan 1.</span><span class="n"></span></div>
+</section>
+
+<section class="slide" aria-label="Slide 6">
+ <h2>Approve the cache and two engineers, keep negotiating rates, and check Vendor K's share of searches first</h2>
+ <div class="body">
+  <div class="cols">
+   <div><h3>We give up</h3><ul><li>A faster path off per-call fees through inventory sync (revisit in H2)</li><li>$360K a year in salaries</li></ul></div>
+   <div><h3>We revisit if (proposed)</h3><ul><li>Checkout failures above 2.1% for two weeks on a vendor: that vendor goes back to live calls</li><li>Non-K calls down less than 50% by end of December</li><li>Q1 forecast cut to 1.3x or less</li></ul></div>
+   <div><h3>If approved</h3><ul><li>Backend engineer joins from Payments in early November, once the transfer is confirmed</li><li>SRE hiring opens the same week</li><li>Search volume by vendor checked before the SRE offer</li></ul></div>
+  </div>
+ </div>
+ <div class="foot"><span>Full reasoning: decision memo</span><span class="n"></span></div>
+</section>
+
+<section class="slide" aria-label="Slide 7, appendix">
+ <h2>Appendix: how the estimates were made</h2>
+ <div class="body">
+  <table>
+   <tr><td>API price</td><td>$96K / 48M calls = $0.002 per call, unchanged in Q1</td></tr>
+   <tr><td>Cache hit rate</td><td>Low: 65% non-K share x 71% = 46%, none for Vendor K. High: 71% for every vendor.</td></tr>
+   <tr><td>Assumption</td><td>Vendor K's share of searches equals its 35% share of restaurants. At 50%, the low end becomes a 36% hit rate and a $53K saving.</td></tr>
+   <tr><td>Q1 cost with cache</td><td>Low: $192K x 54% + $15K = $118K. High: $192K x 29% + $15K = $71K.</td></tr>
+   <tr><td>Saving, gross and net</td><td>$74-121K a month; minus $30K for two engineers = $44-91K</td></tr>
+   <tr><td>Q1, realized</td><td>Vendor K not covered before end of March, so Q1 saves $35-74K a month, by when chain restaurants arrive</td></tr>
+   <tr><td>Slipping to Q2</td><td>$35-74K x 3 months = $110-220K of Q1 savings forgone</td></tr>
+   <tr><td>Ranking break-even</td><td>B's net equals A's best case ($38K) at a Vendor K share of searches of about 39%</td></tr>
+  </table>
+ </div>
+ <div class="foot"><span>All figures are estimates from the pilot and the Sales forecast</span><span class="n"></span></div>
+</section>
+
+</div>
+</main>
+<nav aria-label="Slide controls">
+ <button id="prev" type="button" aria-label="Previous slide">Previous</button>
+ <span id="count" aria-live="polite">1 / 7</span>
+ <button id="next" type="button" aria-label="Next slide">Next</button>
+</nav>
+<script>
+{
+ const deck = document.getElementById('deck');
+ const slides = [...deck.querySelectorAll('.slide')];
+ const count = document.getElementById('count');
+ const prev = document.getElementById('prev');
+ const next = document.getElementById('next');
+ slides.forEach((s, i) => { const n = s.querySelector('.n'); if (n) n.textContent = (i + 1) + ' / ' + slides.length; });
+ const at = () => Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth));
+ const show = () => { const i = at(); count.textContent = (i + 1) + ' / ' + slides.length; prev.disabled = i === 0; next.disabled = i === slides.length - 1; };
+ const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches; deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); };
+ prev.addEventListener('click', () => go(at() - 1));
+ next.addEventListener('click', () => go(at() + 1));
+ addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(at() + 1); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(at() - 1); }
+  if (e.key === 'Home') go(0);
+  if (e.key === 'End') go(slides.length - 1);
+ });
+ deck.addEventListener('scroll', show, { passive: true });
+ const ro = new ResizeObserver(() => go(at()));
+ ro.observe(deck);
+ show();
+}
+</script>
+</body>
+</html>

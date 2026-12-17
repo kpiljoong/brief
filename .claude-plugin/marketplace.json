@@ -1,0 +1,11 @@
+{
+  "name": "brief",
+  "owner": { "name": "kpiljoong" },
+  "plugins": [
+    {
+      "name": "brief",
+      "source": "./",
+      "description": "Executive writing skills: answer-first structure, decision memos, leadership updates, resource requests, strategy memos, decks, one-page briefs and pre-send reviews, and plain Korean or English prose instead of AI phrasing."
+    }
+  ]
+}

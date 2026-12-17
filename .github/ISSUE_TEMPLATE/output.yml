@@ -1,0 +1,35 @@
+name: Weak output
+description: A skill produced writing that breaks its own rules, or picked the wrong skill.
+labels: [output]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options: [exec-style, pyramid-structure, decision-memo, leadership-update, resource-request, exec-deck, exec-page, strategy-memo, executive-review, wrong skill was picked, not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked for, what you expected, and what came back. Quote the weak sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The smallest input that shows it. Leave out anything confidential; made-up numbers are fine.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code 2.x with Opus, Codex, …
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Korean, English, Mixed]

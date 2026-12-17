@@ -1,0 +1,10 @@
+{
+  "name": "brief",
+  "version": "0.1.0",
+  "description": "Executive writing skills: answer-first structure, decision memos, leadership updates, resource requests, strategy memos, decks, one-page briefs and pre-send reviews, and plain Korean or English prose instead of AI phrasing.",
+  "author": { "name": "kpiljoong" },
+  "homepage": "https://github.com/kpiljoong/brief",
+  "repository": "https://github.com/kpiljoong/brief",
+  "license": "MIT",
+  "keywords": ["writing", "executive", "pyramid-principle", "decision-memo", "korean", "agent-skills"]
+}
