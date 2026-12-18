@@ -23,7 +23,7 @@ Headlines are outcomes. If there is no outcome yet, write the output and say whe
 
 ## 2. Structure (Should)
 
-1. **TL;DR** (at most 3 lines): overall status (On track / At risk / Off track) with its reason, and whether there is an ask.
+1. **TL;DR** (at most 3 lines): overall status (On track / At risk / Off track) with its reason, and whether there is an ask. Without a target or plan to judge against, state the facts instead of a status (Must 5).
 2. **Outcomes:** metrics that moved, as previous -> current, against target where a target exists.
 3. **Evidence:** the outputs behind them. Brief.
 4. **Gaps and problems:** missed targets, incidents, delays, each with impact, cause, action and prevention.
@@ -36,6 +36,7 @@ Headlines are outcomes. If there is no outcome yet, write the output and say whe
 2. **Targets come from the source.** A metric without a stated target gets "no target set" or `[TODO]`, never an invented one, and is not marked "missed".
 3. **Outputs and outcomes are linked by evidence, not by timing.** "Latency fell after the move" unless something rules out other causes.
 4. **Incidents are described by customer impact:** scope, duration, and how they were detected (internal alert or customer report).
+5. **A status needs something to be judged against.** "On track", "At risk" and "Off track" compare progress with a target, plan, date or commitment in the source. If the source has none, do not give one: write what changed and what is open, and add the missing target or plan to the open questions. Improving metrics alone do not make a team "on track".
 
 ## 4. Should
 
