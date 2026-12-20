@@ -1,0 +1,19 @@
+{
+  "name": "brief",
+  "version": "0.1.0",
+  "description": "Writing skills for any reader (leadership, a team, the public, an academic audience): answer-first structure, plain Korean or English prose instead of AI phrasing, one-page HTML pages, slide decks, pre-send reviews, and leadership genres (decision memos, updates, resource requests, strategy memos).",
+  "author": {
+    "name": "kpiljoong"
+  },
+  "homepage": "https://github.com/kpiljoong/brief",
+  "repository": "https://github.com/kpiljoong/brief",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "pyramid-principle",
+    "decision-memo",
+    "technical-writing",
+    "korean",
+    "agent-skills"
+  ]
+}

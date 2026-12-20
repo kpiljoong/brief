@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating a ticket-triage agent against human agreement</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#111111; --grey:#6b6f76; --line:#d9dce1; --soft:#f2f3f5;
+  --accent:#1f5fbf; --stage:#e9ebee;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#16181c; --fg:#f4f4f5; --grey:#9a9fa8; --line:#343841; --soft:#22252b; --accent:#6ea3ff; --stage:#0d0e10; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--stage);color:var(--fg)}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:calc(100vh - 3.25rem);scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100vw;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:1rem}
+.frame{
+  container-type:inline-size;
+  width:min(100%, calc((100vh - 5.5rem) * 16 / 9));
+  aspect-ratio:16/9;background:var(--bg);border:1px solid var(--line);
+  display:flex;flex-direction:column;padding:4.2cqw 5cqw 2.4cqw;position:relative;overflow:hidden
+}
+.kicker{font-size:1.45cqw;color:var(--grey);margin:0 0 1cqw;letter-spacing:.02em}
+h1,h2{margin:0 0 2.6cqw;font-weight:650;line-height:1.18;letter-spacing:-.01em}
+h1{font-size:3.9cqw}
+h2{font-size:3.05cqw;max-width:88%}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.foot{display:flex;justify-content:space-between;gap:2cqw;font-size:1.15cqw;color:var(--grey);border-top:1px solid var(--line);padding-top:1cqw;margin-top:1.4cqw}
+.note{font-size:1.3cqw;color:var(--grey);margin-top:1.4cqw;line-height:1.4}
+.notes{display:none}
+p.lead{font-size:2cqw;line-height:1.45;margin:0 0 1.4cqw;max-width:80%}
+.big{color:var(--accent);font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+
+/* bars */
+.bars{display:grid;grid-template-columns:22cqw 1fr;row-gap:1.4cqw;column-gap:2cqw;align-items:center;font-size:1.7cqw}
+.bars .lab{text-align:right;color:var(--fg)}
+.bars .lab small{display:block;color:var(--grey);font-size:1.25cqw}
+.track{position:relative;height:3.4cqw;background:var(--soft)}
+.fill{height:100%;background:var(--grey);display:flex;align-items:center;justify-content:flex-end;padding-right:1cqw;color:#fff;font-weight:600;font-size:1.6cqw}
+.fill.acc{background:var(--accent)}
+@media (prefers-color-scheme: dark){ .fill{color:#111} }
+.gap{grid-column:2;font-size:1.35cqw;color:var(--grey);margin-top:-.6cqw}
+
+/* flow boxes */
+.flow{display:flex;align-items:stretch;gap:1.2cqw}
+.box{flex:1;border:1px solid var(--line);padding:1.4cqw 1.5cqw;font-size:1.6cqw;line-height:1.35;background:var(--bg)}
+.box b{display:block;font-size:1.75cqw;margin-bottom:.5cqw}
+.box.acc{border:2px solid var(--accent)}
+.box .sm{color:var(--grey);font-size:1.3cqw}
+.arrow{align-self:center;color:var(--grey);font-size:2.4cqw}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:1.65cqw}
+th,td{text-align:left;padding:1.05cqw 1.2cqw;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+th{color:var(--grey);font-weight:500;font-size:1.35cqw}
+td.num{font-weight:700;color:var(--accent);white-space:nowrap}
+
+/* figures */
+.figs{display:flex;gap:4cqw;align-items:flex-start}
+.fig{flex:1}
+.fig .v{font-size:6.2cqw;font-weight:700;line-height:1;color:var(--accent)}
+.fig .v.g{color:var(--fg)}
+.fig .d{font-size:1.65cqw;margin-top:1cqw;line-height:1.4}
+.fig .c{font-size:1.3cqw;color:var(--grey);margin-top:.8cqw;line-height:1.4}
+
+ul.three{margin:0;padding-left:2.2cqw;font-size:1.85cqw;line-height:1.45}
+ul.three li{margin-bottom:1.2cqw}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3cqw}
+.cols h3{font-size:1.6cqw;color:var(--grey);font-weight:600;margin:0 0 1cqw;text-transform:uppercase;letter-spacing:.05em}
+.cols ul{margin:0;padding-left:1.8cqw;font-size:1.6cqw;line-height:1.4}
+.cols ul li{margin-bottom:.9cqw}
+.cols .acc h3{color:var(--accent)}
+
+/* controls */
+.controls{height:3.25rem;display:flex;align-items:center;justify-content:center;gap:1rem;font:14px system-ui,sans-serif;color:var(--fg)}
+.controls button{font:inherit;padding:.35rem .9rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.controls button:disabled{opacity:.4;cursor:default}
+
+@media (max-width:700px){
+  .deck{display:block;height:auto;overflow:visible}
+  .slide{height:auto;padding:.6rem}
+  .frame{width:100%;aspect-ratio:auto;padding:1.2rem}
+  .kicker{font-size:12px}
+  h1{font-size:24px} h2{font-size:20px;max-width:100%}
+  p.lead,ul.three{font-size:16px;max-width:100%}
+  .bars{grid-template-columns:7.5rem 1fr;font-size:14px;row-gap:.7rem}
+  .bars .lab small,.gap,.note,.foot,.box .sm,.fig .c,th{font-size:12px}
+  .track{height:1.7rem} .fill{font-size:13px}
+  .flow{flex-direction:column} .arrow{transform:rotate(90deg)}
+  .box,.box b,table,.fig .d,.cols ul{font-size:14px}
+  .figs,.cols{display:block} .fig{margin-bottom:1rem} .fig .v{font-size:40px}
+  .cols h3{font-size:13px}
+  .controls{display:none}
+  .foot{flex-direction:column;gap:.2rem}
+}
+@media print{
+  @page{size:A4 landscape;margin:1cm}
+  html,body{background:#fff;color:#111;height:auto}
+  :root{--bg:#fff;--fg:#111;--grey:#5f636a;--line:#cfd2d7;--soft:#eef0f2;--accent:#1f5fbf}
+  .fill{color:#fff}
+  .controls{display:none}
+  .deck{display:block;height:auto;overflow:visible}
+  .slide{display:block;height:auto;padding:0;page-break-after:always;break-after:page}
+  .frame{width:24cm;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .notes{display:block;width:24cm;margin:.4cm auto 0;font-size:9.5pt;line-height:1.4;color:#333}
+  .notes::before{content:"Speaker notes: ";font-weight:600}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Graduate seminar: evaluating LLM systems</p>
+  <h1>A triage agent's scores mean something only beside human agreement, a checked grader and repeatable replays</h1>
+  <div class="body">
+    <p class="lead"><b>Question:</b> how do we know an LLM agent that routes support tickets is good enough, and that a prompt change did not make it worse?</p>
+    <p class="lead"><b>What you will take away:</b> one evaluation method, applied to a production ticket-triage agent, with its results and its limits.</p>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: Helpline team notes, Oct (fictional case)</span><span>1</span></div>
+</div>
+<aside class="notes">Open with the question, not the system. The claim of the talk: an accuracy number alone says little; we read it against how often two expert humans agree, we check the LLM grader against humans before trusting it, and we replay tickets with recorded tool responses so runs can be compared. All figures come from the team's October notes; the case is fictional.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">The system under test</p>
+  <h2>The agent picks 1 of 14 queues and a priority, and drafts a reply that a human decides on</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="box"><b>New ticket</b>Email or web form</div>
+      <div class="arrow">-&gt;</div>
+      <div class="box acc"><b>LLM agent</b>Up to 4 tool calls:<br><code>lookup_order</code>, <code>lookup_account</code>, <code>search_kb</code><div class="sm">Knowledge base of 1,900 articles</div></div>
+      <div class="arrow">-&gt;</div>
+      <div class="box"><b>Three outputs</b>Queue (1 of 14)<br>Priority (P1-P4)<br>Draft first reply</div>
+      <div class="arrow">-&gt;</div>
+      <div class="box"><b>Human agent</b>Decides; the agent never sends a reply itself</div>
+    </div>
+    <p class="note">Hosted LLM, temperature 0.2. 6-9 s per ticket; about $0.011 per ticket (October average, measured).</p>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "What it does"</span><span>2</span></div>
+</div>
+<aside class="notes">Three things to evaluate: two classification outputs (queue, priority) and one free-text output (the draft reply). The classification outputs can be scored against labels; the reply needs a grader. Keep this slide short: about 40 seconds.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Step 1: labels, and the human ceiling</p>
+  <h2>Two senior agents labelled 1,200 past tickets and agreed on queue 91% and on priority 78% of the time</h2>
+  <div class="body">
+    <div class="bars">
+      <div class="lab">Queue<small>2 labellers, independent</small></div>
+      <div class="track"><div class="fill acc" style="width:91%">91%</div></div>
+      <div class="lab">Priority<small>Cohen's kappa 0.71</small></div>
+      <div class="track"><div class="fill acc" style="width:78%">78%</div></div>
+    </div>
+    <p class="note">Measured inter-annotator agreement on the 1,200-ticket set; scale 0-100%. Disagreements were settled by a third senior agent, and those settled labels are what the agent is scored against.</p>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "How it was evaluated"</span><span>3</span></div>
+</div>
+<aside class="notes">This is the reference point for every later number. Priority is a harder, more subjective label than queue: even experts agree only 78% of the time. So an agent at 74% on priority should not be read as "26% wrong" in the same way a 74% queue score would be.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Step 2: the harness</p>
+  <h2>The harness replays each ticket with recorded tool responses, so two runs see the same inputs</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="box"><b>Labelled ticket</b>1 of 1,200</div>
+      <div class="arrow">-&gt;</div>
+      <div class="box acc"><b>Agent with stubbed tools</b>Tool calls answered from recorded responses, not live systems</div>
+      <div class="arrow">-&gt;</div>
+      <div class="box"><b>Queue, priority</b>Exact match against settled labels</div>
+      <div class="arrow">+</div>
+      <div class="box"><b>Draft reply</b>Second LLM grades it on a 5-point rubric</div>
+    </div>
+    <p class="note">Rubric: correct facts, asks for missing information, tone, makes no promises, links the right KB article. Local run: <code>make eval SET=core</code>, about 7 min and $13 in API calls.</p>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "How it was evaluated", "Team and process"</span><span>4</span></div>
+</div>
+<aside class="notes">Stubbing removes one source of variation: live order and account data change over time, so without stubs a score change could come from the data rather than the prompt. The model still runs at temperature 0.2, so the notes do not tell us how much run-to-run variation remains; that is an open question.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Step 3: check the grader before trusting it</p>
+  <h2>The LLM grader agreed with human grades within 1 point on 88% of 150 replies</h2>
+  <div class="body">
+    <div class="figs">
+      <div class="fig"><div class="v">88%</div><div class="d">of 150 human-graded replies: LLM grade within 1 point of the human grade</div><div class="c">Measured. On a 5-point scale, "within 1 point" is a lenient test.</div></div>
+      <div class="fig"><div class="v g">To confirm</div><div class="d">Exact-match agreement, and whether the grader is biased up or down</div><div class="c">Not in the source notes.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "How it was evaluated"</span><span>5</span></div>
+</div>
+<aside class="notes">The point for this audience: an LLM-as-judge score is itself a measurement and needs its own validation. The team checked it against 150 human-graded replies. Be honest that "within 1 point" on a 5-point scale allows a 3 to count as agreeing with a 4 or a 2; exact agreement and direction of error would make the check stronger.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Results, October, v3 prompt</p>
+  <h2>Queue accuracy is 1.5 points and priority 4 points below the human labellers' agreement</h2>
+  <div class="body">
+    <div class="bars">
+      <div class="lab">Queue, agent</div>
+      <div class="track"><div class="fill acc" style="width:89.5%">89.5%</div></div>
+      <div class="lab">Queue, humans</div>
+      <div class="track"><div class="fill" style="width:91%">91%</div></div>
+      <div class="lab">Priority, agent</div>
+      <div class="track"><div class="fill acc" style="width:74%">74%</div></div>
+      <div class="lab">Priority, humans</div>
+      <div class="track"><div class="fill" style="width:78%">78%</div></div>
+    </div>
+    <p class="note">Measured on the 1,200-ticket set; scale 0-100%. The two are not the same comparison: the agent is scored against settled labels, the human figure is agreement between two labellers. Reply rubric mean: 4.1 / 5.</p>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "How it was evaluated"</span><span>6</span></div>
+</div>
+<aside class="notes">Gaps are derived: 91 - 89.5 = 1.5 points; 78 - 74 = 4 points. Say clearly that the human figure is a reference, not a strict upper bound: it measures agreement between two people, while the agent is compared with an adjudicated label. The comparison is still useful because it tells us how much of the remaining error is label noise.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Error analysis</p>
+  <h2>Looking past the averages found three failure modes, one of them on 140 non-English tickets</h2>
+  <div class="body">
+    <table>
+      <tr><th>Failure mode</th><th>Size in the set</th><th>Condition</th></tr>
+      <tr><td>Lower accuracy on non-English tickets</td><td class="num">71% on 140</td><td>Tickets in two languages</td></tr>
+      <tr><td>Refund requests routed to billing, not returns</td><td class="num">To confirm</td><td>When the order lookup times out</td></tr>
+      <tr><td>Invents an order number</td><td class="num">12 of 1,200</td><td>Customer gave no order number</td></tr>
+    </table>
+    <p class="note">Measured. The notes do not say whether 71% is queue or priority accuracy, nor how many refund tickets were misrouted.</p>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "Failure modes found"</span><span>7</span></div>
+</div>
+<aside class="notes">Each failure has a different kind of cause: a data slice (language), a tool failure path (timeout), and a fabrication (invented order number, 1% of the set). Only the first shows up as a slice of the accuracy number; the third is found by looking at reply content, which is why the rubric includes "correct facts".</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Using the harness as a regression gate</p>
+  <h2>A prompt change fails if queue accuracy drops over 1 point or P1 recall drops at all</h2>
+  <div class="body">
+    <div class="figs">
+      <div class="fig"><div class="v">28 of 30</div><div class="d">P1 tickets found (93% recall, v3 prompt)</div><div class="c">Measured. With 30 P1 tickets, one more miss lowers recall by 3.3 points, so the gate blocks any change that misses one more P1.</div></div>
+      <div class="fig"><div class="v g">200</div><div class="d">tickets run in CI on every pull request; <code>make eval SET=core</code> runs locally in about 7 min for $13</div><div class="c">The notes do not say which set the gate is checked on, or whether the core set is all 1,200 tickets.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "Team and process"</span><span>8</span></div>
+</div>
+<aside class="notes">The gate turns the evaluation into a release rule. Discuss the small-sample issue: 1/30 = 3.3 points, so a "no drop" rule on P1 recall is effectively "miss no additional P1 ticket". On a 200-ticket subset a 1-point queue threshold is 2 tickets; whether that is within run-to-run noise is not in the notes.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Live, shadow mode since 2 Oct on 100% of tickets</p>
+  <h2>Humans kept 86% of suggested queues; the faster first reply cannot be credited to the agent</h2>
+  <div class="body">
+    <div class="figs">
+      <div class="fig"><div class="v">86%</div><div class="d">of suggested queues accepted by human agents (October)</div><div class="c">Measured. Suggestions are shown; humans decide.</div></div>
+      <div class="fig"><div class="v g">41 -&gt; 29 min</div><div class="d">median time to first human reply, October</div><div class="c">Measured, but staffing also rose by two agents on 9 Oct, so the drop coincided with both changes.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes, "How it was evaluated", "Live"</span><span>9</span></div>
+</div>
+<aside class="notes">Offline and online measures answer different questions. Acceptance rate (86%) is not accuracy: humans may accept a wrong suggestion. The reply-time drop is a timing coincidence with two causes in play; separating them would need, for example, a holdout of tickets without suggestions. That design is not in the notes; mention it as future work only.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Summary</p>
+  <h2>The method gives a repeatable, human-referenced score; its limits are small slices and a lenient grader check</h2>
+  <div class="body">
+    <div class="cols">
+      <div class="acc"><h3>Contributions</h3><ul>
+        <li>Scores read against inter-annotator agreement</li>
+        <li>Recorded tool responses for comparable runs</li>
+        <li>LLM grader checked on 150 human grades</li>
+        <li>A release gate on queue and P1 recall</li>
+      </ul></div>
+      <div><h3>Limits</h3><ul>
+        <li>One labelled set from one team</li>
+        <li>P1 n = 30; non-English n = 140</li>
+        <li>Grader check is within 1 point only</li>
+        <li>No causal estimate of live effect</li>
+      </ul></div>
+      <div><h3>Open questions</h3><ul>
+        <li>Auto-route P4 tickets without review?</li>
+        <li>How to handle non-English tickets</li>
+        <li>Open-source the harness code (labelled tickets cannot be)</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes</span><span>10</span></div>
+</div>
+<aside class="notes">Close by inviting questions on the limits, which are where this audience will push: sample sizes for the slices, how strict the grader check should be, and how to measure live impact without the staffing confound. Legal has cleared the harness code but not the labelled tickets for release.</aside>
+</section>
+
+<!-- Appendix -->
+<section class="slide"><div class="frame">
+  <p class="kicker">Appendix</p>
+  <h2>Setup details a reviewer may ask for</h2>
+  <div class="body">
+    <table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Model</td><td>Hosted LLM; model name in <code>services/triage/config.yaml</code> (to confirm before the talk)</td></tr>
+      <tr><td>Agent config</td><td>Temperature 0.2, at most 4 tool calls</td></tr>
+      <tr><td>Labelled set</td><td>1,200 past tickets; 2 independent labellers, third settles disagreements</td></tr>
+      <tr><td>Grader validation</td><td>150 human-graded replies</td></tr>
+      <tr><td>Cost and runtime</td><td>About $0.011 per ticket live (Oct); core eval about 7 min, $13</td></tr>
+      <tr><td>Code</td><td><code>evals/harness/</code>, <code>evals/sets/</code>, <code>services/triage/</code></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Evaluating a ticket-triage agent</span><span>Source: team notes</span><span>A1</span></div>
+</div>
+<aside class="notes">Backup only. Do not present unless asked.</aside>
+</section>
+
+</main>
+<nav class="controls">
+  <button id="prev" aria-label="Previous slide">Previous</button>
+  <span id="count">1 / 11</span>
+  <button id="next" aria-label="Next slide">Next</button>
+</nav>
+<script>
+(function(){
+  var deck=document.getElementById('deck'),slides=deck.querySelectorAll('.slide'),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+  function idx(){return Math.round(deck.scrollLeft/deck.clientWidth)}
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+  function update(){var i=idx();count.textContent=(i+1)+' / '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1}
+  prev.onclick=function(){go(idx()-1)};next.onclick=function(){go(idx()+1)};
+  deck.addEventListener('scroll',function(){window.requestAnimationFrame(update)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(idx()+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(idx()-1)}
+    else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(slides.length-1)}
+  });
+  window.addEventListener('resize',function(){deck.scrollLeft=idx()*deck.clientWidth});
+  update();
+})();
+</script>
+</body>
+</html>

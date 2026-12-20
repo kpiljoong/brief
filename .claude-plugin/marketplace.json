@@ -1,0 +1,13 @@
+{
+  "name": "brief",
+  "owner": {
+    "name": "kpiljoong"
+  },
+  "plugins": [
+    {
+      "name": "brief",
+      "source": "./",
+      "description": "Writing skills for any reader (leadership, a team, the public, an academic audience): answer-first structure, plain Korean or English prose instead of AI phrasing, one-page HTML pages, slide decks, pre-send reviews, and leadership genres (decision memos, updates, resource requests, strategy memos)."
+    }
+  ]
+}

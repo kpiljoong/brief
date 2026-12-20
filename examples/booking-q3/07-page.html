@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking platform Q3 brief</title>
+<meta name="claude:search" content="A one-page executive brief for a restaurant booking platform's third quarter. It opens with the conclusion, the at-risk status, the decision asked of leadership and four key figures, then short sections on what changed, what went wrong and the plan. A sample quarterly report, status update or one-pager with metrics against targets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f4f4f4);--grey:light-dark(#666,#9a9a9a);--line:light-dark(#dcdcdc,#2c2c2c);--red:#e4002b;--soft:light-dark(#f3f3f3,#191919)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.text{max-width:760px}
+header{border-top:10px solid var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--grey);font-size:14px;margin:0 0 18px}
+h1{font-weight:800;font-stretch:112%;font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.01em;margin:0 0 20px;max-width:22ch}
+.status{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:baseline;margin:0 0 14px}
+.pill{background:var(--red);color:#fff;font-weight:800;padding:2px 10px}
+.ask{border-left:5px solid var(--red);padding:2px 0 2px 16px;margin:0 0 32px;max-width:760px}
+.ask b{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:3px solid var(--ink)}
+.fig{padding:16px 18px 18px 0;border-bottom:1px solid var(--line)}
+.fig .k{font-size:14px;color:var(--grey);margin:0}
+.fig .v{font-weight:800;font-stretch:112%;font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:6px 0}
+.fig .v small{display:block;font-size:15px;color:var(--grey);font-weight:600;font-stretch:100%;margin-top:2px}
+.fig .c{font-size:14px;margin:0}
+.miss .v,.miss .c b{color:var(--red)}
+.bars{margin-top:28px;display:grid;gap:12px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;align-items:center;font-size:14px}
+.track{position:relative;height:22px;background:var(--soft)}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.track .was{background:var(--line)}
+.track .tgt{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red)}
+.legendless{font-size:14px;color:var(--grey);margin:6px 0 0}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line);font-size:14px;white-space:nowrap}
+nav.scroll a{color:var(--ink);flex:none}
+main section{padding-block:28px;border-bottom:1px solid var(--line)}
+h2{font-weight:800;font-stretch:108%;font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 12px}
+h3{font-size:17px;margin:20px 0 4px}
+ul{padding-left:1.2em;margin:8px 0}
+li{margin-bottom:6px}
+.tc{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+footer{color:var(--grey);font-size:14px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+html{scroll-padding-top:16px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media print{:root{color-scheme:light}body{font-size:11pt}.band{padding:0 0 12pt}nav.scroll{display:none}main section{break-inside:avoid;padding-block:10pt}.pill{border:1px solid var(--red);color:var(--red);background:none}.track{border:1px solid #ccc}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <p class="meta"><span>Booking platform team</span><span>Q3 update</span><span>Sample data: all names and numbers are made up</span></p>
+  <h1>Search is 2.7x faster, but restaurants found a double-booking bug before we did</h1>
+  <p class="status"><span class="pill">At risk</span><span>No booking-integrity monitoring, and partner API fees double in Q1 with the chain partnership (estimate).</span></p>
+  <p class="ask"><b>Decide before the budget locks the week of Oct 23</b> (proposed: Oct 20): the availability cache and two engineers, so API fees run at $71-118K a month instead of $192K once the cache covers every vendor (estimate). Full reasoning in the decision memo.</p>
+  <div class="figs">
+   <div class="fig"><p class="k">Search latency, p95</p><p class="v">0.9 s <small>was 2.4 s</small></p><p class="c">Measured. Target to confirm.</p></div>
+   <div class="fig miss"><p class="k">Booking success rate</p><p class="v">96.4% <small>was 93.1%</small></p><p class="c"><b>Missed the 97% target by 0.6 points</b></p></div>
+   <div class="fig miss"><p class="k">Customer-facing incidents</p><p class="v">2 <small>no target set</small></p><p class="c"><b>310 tables double-booked; 5-hour outage</b></p></div>
+   <div class="fig"><p class="k">Partner API fees</p><p class="v">$96K <small>a month</small></p><p class="c">September invoice. $192K in Q1 on the current design (estimate).</p></div>
+  </div>
+  <div class="bars" aria-label="Booking success rate against target">
+   <div class="bar"><span>Success rate, before</span><div class="track"><i class="was" style="width:93.1%"></i><span class="tgt" style="left:97%"></span></div></div>
+   <div class="bar"><span>Success rate, now</span><div class="track"><i style="width:96.4%"></i><span class="tgt" style="left:97%"></span></div></div>
+   <p class="legendless">Red line: the 97% target. Bars run from 0 to 100%.</p>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><a href="#changed">What changed</a><a href="#wrong">What went wrong</a><a href="#next">Q4 plan</a><a href="#asks">Asks</a></nav>
+
+<main class="band" style="padding-top:0">
+ <div class="wrap text">
+  <section id="changed">
+   <h2>Search got faster and more bookings went through after the move to the new availability service</h2>
+   <ul>
+    <li>Latency and success rate improved after search moved to the new availability service in late August. The notes do not separate the move's effect from other changes.</li>
+    <li>A September pilot on 300 restaurants answered 71% of searches from a 30-second cache, with checkout failures at 1.9% vs 2.1% on live calls. This is the basis for the cache proposal.</li>
+   </ul>
+  </section>
+
+  <section id="wrong">
+   <h2>Two incidents reached customers, and one was found by restaurants, not by us</h2>
+   <h3>Double bookings, September (most serious)</h3>
+   <ul>
+    <li>Impact: 310 tables double-booked over a weekend, found 2 days later through restaurant complaints.</li>
+    <li>Cause: a timezone bug (<span class="tc">to confirm: which change</span>), and no integrity monitoring to catch it.</li>
+    <li>Action: one engineer is building booking-integrity alerts, due <span class="tc">to confirm</span>.</li>
+   </ul>
+   <h3>Vendor K outage, August</h3>
+   <ul>
+    <li>Impact: online bookings failed for about 600 restaurants for 5 hours.</li>
+    <li>Cause: Vendor K's API went down and we have no fallback. Fallback plan <span class="tc">to confirm</span>.</li>
+   </ul>
+   <h3>Waitlist slipped to Q4</h3>
+  </section>
+
+  <section id="next">
+   <h2>Q4 aims to catch integrity problems first and keep Q1 fees from doubling</h2>
+   <table class="stack">
+    <thead><tr><th>Outcome</th><th>Milestone</th><th>When</th></tr></thead>
+    <tbody>
+     <tr><td>We find integrity problems before restaurants do</td><td>Booking-integrity alerts</td><td class="tc">To confirm</td></tr>
+     <tr><td>Chain restaurants take bookings from day one</td><td>Chain onboarding, 3 engineers</td><td>Before Q1</td></tr>
+     <tr><td>API fees do not double in Q1</td><td>If approved: cache on all non-K vendors</td><td>End of December, if possible without the SRE (to confirm)</td></tr>
+     <tr><td>Waitlist ships</td><td>Waitlist feature</td><td class="tc">To confirm</td></tr>
+    </tbody>
+   </table>
+  </section>
+
+  <section id="asks">
+   <h2>Two asks of leadership</h2>
+   <ul>
+    <li>Decide on the availability cache and two engineers before the budget locks the week of Oct 23 (proposed: Oct 20).</li>
+    <li>Help confirm the backend engineer's transfer from the Payments team.</li>
+   </ul>
+  </section>
+
+
+  <footer><p>Booking platform team, Q3. Source: team lead's notes and the September invoice. Sample data for the Brief examples.</p></footer>
+ </div>
+</main>
+</body>
+</html>

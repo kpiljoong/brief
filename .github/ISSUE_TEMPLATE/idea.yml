@@ -1,0 +1,16 @@
+name: Idea
+description: A document type, rule or example Brief could add, or do better.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to write
+      description: The document, the reader, and what goes wrong today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: A rule, a structure, or a before/after pair. A rough sketch is fine.
